@@ -1,0 +1,51 @@
+theme: Small spaces (fictional sample)
+posts:
+  - day: 1
+    pillar: educational
+    topic: reading garden soil
+    keyword: SOIL
+    headline: "Start small.\n[Reading garden soil.]"
+    captions:
+      default: "One practical note on reading garden soil."
+  - day: 2
+    pillar: enrollment
+    topic: watering in summer
+    keyword: WATER
+    headline: "Start small.\n[Watering in summer.]"
+    captions:
+      default: "One practical note on watering in summer."
+  - day: 3
+    pillar: educational
+    topic: planning a small bed
+    keyword: PLAN
+    headline: "Start small.\n[Planning a small bed.]"
+    captions:
+      default: "One practical note on planning a small bed."
+  - day: 4
+    pillar: behind_scenes
+    topic: saving seeds
+    keyword: SEEDS
+    headline: "Start small.\n[Saving seeds.]"
+    captions:
+      default: "One practical note on saving seeds."
+  - day: 5
+    pillar: educational
+    topic: choosing pots
+    keyword: POTS
+    headline: "Start small.\n[Choosing pots.]"
+    captions:
+      default: "One practical note on choosing pots."
+  - day: 6
+    pillar: enrollment
+    topic: pruning herbs
+    keyword: HERBS
+    headline: "Start small.\n[Pruning herbs.]"
+    captions:
+      default: "One practical note on pruning herbs."
+  - day: 7
+    pillar: educational
+    topic: composting indoors
+    keyword: COMPOST
+    headline: "Start small.\n[Composting indoors.]"
+    captions:
+      default: "One practical note on composting indoors."

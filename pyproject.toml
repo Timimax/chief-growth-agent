@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chief-growth-agent"
+version = "0.1.0"
+description = "A team of AI agents that plans, creates and follows up a company's marketing."
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.6", "python-dotenv>=1.0", "PyYAML>=6.0", "Jinja2>=3.1", "google-genai>=1.0", "google-adk>=2.0", "tzdata"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cga = ["prompts/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

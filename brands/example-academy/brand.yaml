@@ -1,0 +1,63 @@
+# A fictional client. Every name, number and fact here is invented for the demo.
+name: Example Academy
+short_name: EXA
+tagline: Learn by growing things.
+description: A fictional school that teaches practical gardening online.
+audience: Beginners with a small garden, a balcony or a windowsill.
+
+offers:
+  - name: Garden Design
+    code: GD-X9
+    confirmed: true
+    verified_by: Fictional course page
+    duration_weeks: 12
+    verified_facts:
+      - "Course name: Garden Design"
+      - "Duration: 12 weeks"
+      - "Weekly live sessions with senior gardeners"
+      - "Projects built on real garden plans"
+      - "Direct feedback on your work"
+    summary: A 12-week garden design course.
+    unverified_claims:
+      - label: one-on-one or daily sessions
+        pattern: '\b(daily|one[- ]on[- ]one|1[:-]1|private)\b[^.!?\n]{0,20}\b(sessions?|classes|coaching)\b'
+      - label: enrolment is open now
+        pattern: '\bnow open\b|\bopen for enrol+ment\b'
+    mentions:
+      - 'garden design (course|class|cohort|programme)'
+      - 'our garden design'
+      - '\bGD-X9\b'
+      - 'garden design\W{0,3}\s*\d{1,2}[- ]?(weeks?|months?)'
+
+voice:
+  summary: Plain, friendly and specific.
+  traits: ["Say what to do, then why."]
+  do: ["Water in the morning."]
+  dont: ["Unleash your inner gardener."]
+  banned_phrases: [embark, transformative, learning journey]
+
+content:
+  posts_per_week: 7
+  pillars:
+    - {id: educational, label: Educational, share: 0.4, brief: One useful technique.}
+    - {id: enrollment, label: Enrolment, share: 0.2, brief: What the course covers.}
+    - {id: behind_scenes, label: Behind the scenes, share: 0.1, brief: How a lesson is made.}
+    - {id: success_story, label: Success story, share: 0.3, requires_story: true}
+  core_hashtags: ["#Gardening", "#ExampleAcademy"]
+
+platforms:
+  instagram: {code: I, links_clickable: false, caption_limit: 2200, hashtag_limit: 5}
+  facebook: {code: F, caption_limit: 5000, hashtag_limit: 3}
+  tiktok: {code: T, links_clickable: false, caption_limit: 2200, hashtag_limit: 5}
+  linkedin: {code: L, caption_limit: 3000, hashtag_limit: 5}
+
+attribution:
+  whatsapp_number: "15550100123"
+  ref_prefix: EXA
+  prefill: "Hi, I saw your post about {topic} — code {ref}"
+  cta_link: "Message us: {link}"
+  cta_comment: 'Comment "{keyword}" for details.'
+
+claims:
+  - {id: rate, statement: "72% of learners finish", patterns: ['72\s?%'], verified: false}
+  - {id: grads, statement: "300+ graduates", patterns: ['300\+'], verified: false}

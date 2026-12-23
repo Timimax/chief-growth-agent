@@ -1,0 +1,122 @@
+# Price table. All amounts in US dollars.
+#
+# HOW THIS FILE IS USED
+#   Estimates shown in reports and run cards come from here.
+#   Before any PAID call, the spend gate also requires that each SKU involved
+#   has been confirmed against your own billing console recently:
+#       PriceConfirmations.confirm(sku, today)
+#   Confirmations are stored in data/price_confirmations.json and expire after
+#   CGA_MAX_PRICE_AGE_DAYS (default 30). An entry here is NOT a confirmation.
+#
+# WHERE THESE NUMBERS CAME FROM (recorded 2026-11-17)
+#   Video: Google's Agent Platform and Gemini API pricing pages, as surfaced by
+#     web search. The Cloud page would not render for a direct read, so treat
+#     these as "published price, not yet seen in the console".
+#   Image and text: read directly from https://aistudio.google.com/docs/pricing
+#   TTS: Google Cloud Text-to-Speech pricing page, via search result.
+#
+# `premium: true` marks an expensive tier. It needs allow_premium=True on top of
+# the normal estimate + confirm + log + cap steps.
+
+meta:
+  currency: USD
+  recorded_on: 2026-11-17
+
+video:
+  veo-3.1-lite-generate-001:
+    label: Veo 3.1 Lite
+    status: preview
+    region: us-central1
+    durations_s: [4, 6, 8]
+    premium: false
+    per_second:
+      720p:  {video_only: 0.03, with_audio: 0.05}
+      1080p: {video_only: 0.05, with_audio: 0.08}
+    source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+  veo-3.1-fast-generate-001:
+    label: Veo 3.1 Fast
+    status: ga
+    region: us-central1
+    durations_s: [4, 6, 8]
+    premium: false
+    per_second:
+      720p:  {video_only: 0.08, with_audio: 0.10}
+      1080p: {video_only: 0.10, with_audio: 0.12}
+      4k:    {video_only: 0.25, with_audio: 0.30}
+    source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+  veo-3.1-generate-001:
+    label: Veo 3.1 Standard
+    status: ga
+    region: us-central1
+    durations_s: [4, 6, 8]
+    premium: true
+    per_second:
+      720p:  {video_only: 0.20, with_audio: 0.40}
+      1080p: {video_only: 0.20, with_audio: 0.40}
+      4k:    {video_only: 0.40, with_audio: 0.60}
+    source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+
+image:
+  gemini-3.1-flash-image:
+    label: Gemini 3.1 Flash Image (Nano Banana 2)
+    status: ga
+    premium: false
+    free_tier: false
+    per_image: {"0.5K": 0.045, "1K": 0.067, "2K": 0.101, "4K": 0.151}
+    source: https://aistudio.google.com/docs/pricing
+  gemini-3.1-flash-lite-image:
+    label: Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)
+    status: ga
+    premium: false
+    free_tier: false
+    per_image: {"1K": 0.0336}
+    source: https://aistudio.google.com/docs/pricing
+  gemini-nano-banana-2.1:
+    label: Gemini Nano Banana 2.1
+    status: ga
+    premium: false
+    free_tier: false
+    per_image: {"1K": 0.0336, "2K": 0.0504, "4K": 0.113}
+    source: https://aistudio.google.com/docs/pricing
+
+tts:
+  chirp3-hd:
+    label: Cloud Text-to-Speech Chirp 3 HD
+    status: ga
+    premium: false
+    per_million_chars: 30.00
+    free_chars_per_month: 1000000
+    source: https://cloud.google.com/text-to-speech/pricing
+
+# Token prices apply only on the paid tier. On the free tier (an AI Studio key
+# from a project WITHOUT billing enabled) these calls cost nothing; the ledger
+# still records what they would have cost.
+text:
+  gemini-3.8-flash:
+    label: Gemini 3.8 Flash
+    status: ga
+    free_tier: true
+    input_per_million: 0.75      # rises to 1.50 on 2027-01-01
+    output_per_million: 3.75     # rises to 7.50 on 2027-01-01
+    source: https://aistudio.google.com/docs/pricing
+  gemini-3.5-flash-lite:
+    label: Gemini 3.5 Flash-Lite
+    status: ga
+    free_tier: true
+    input_per_million: 0.30
+    output_per_million: 2.50
+    source: https://aistudio.google.com/docs/pricing
+  gemini-3.1-flash-lite:
+    label: Gemini 3.1 Flash-Lite
+    status: ga
+    free_tier: true
+    input_per_million: 0.25
+    output_per_million: 1.50
+    source: https://aistudio.google.com/docs/pricing
+  gemini-3-flash-preview:
+    label: Gemini 3 Flash (legacy preview)
+    status: preview
+    free_tier: true
+    input_per_million: 0.50
+    output_per_million: 3.00
+    source: https://aistudio.google.com/docs/pricing
